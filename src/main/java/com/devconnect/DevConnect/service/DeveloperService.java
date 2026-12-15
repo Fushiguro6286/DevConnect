@@ -2,26 +2,33 @@ package com.devconnect.DevConnect.service;
 
 import com.devconnect.DevConnect.dto.developer.CreateDeveloperRequestDTO;
 import com.devconnect.DevConnect.dto.developer.DeveloperResponseDTO;
-import com.devconnect.DevConnect.model.Developer;
+import com.devconnect.DevConnect.dto.developer.PatchDeveloperRequestDTO;
+import com.devconnect.DevConnect.dto.developer.UpdateDeveloperRequestDTO;
 
 import java.util.List;
-import java.util.Map;
 
+/**
+ * Developer use cases. DTOs in, DTOs out: entities never leave the service layer.
+ *
+ * Failures are reported with exceptions that carry an HTTP status:
+ *  - ResourceNotFoundException  (404) for an unknown developer id
+ *  - DuplicateResourceException (409) for an email/phone/GitHub/LinkedIn already in use
+ */
 public interface DeveloperService {
 
-    /*
-    Returns all the developers present in the Developer Store
-     */
-    public List<Developer> getAllDevelopers();
+    /** All developers ordered by id; an empty list when there are none. */
+    List<DeveloperResponseDTO> getAllDevelopers();
 
-    public DeveloperResponseDTO getDeveloperByID(Long developerId);
+    DeveloperResponseDTO getDeveloperByID(Long developerId);
 
-    public List<Developer> getDevelopersBySkill(String skill);
+    /** Developers having the skill (case-insensitive); an empty list when none match. */
+    List<DeveloperResponseDTO> getDevelopersBySkill(String skill);
 
-    public DeveloperResponseDTO addDeveloper(CreateDeveloperRequestDTO requestDTO);
+    DeveloperResponseDTO addDeveloper(CreateDeveloperRequestDTO requestDTO);
 
-    public Developer replaceDeveloper(Long developerId, Developer newDeveloper);
+    /** PUT: replaces every editable field. */
+    DeveloperResponseDTO replaceDeveloper(Long developerId, UpdateDeveloperRequestDTO requestDTO);
 
-    public Developer updateDeveloper(Long developerId, Map<String, Object> updatedValues);
-
+    /** PATCH: changes only the fields present (non-null) in the request. */
+    DeveloperResponseDTO updateDeveloper(Long developerId, PatchDeveloperRequestDTO requestDTO);
 }
