@@ -2,6 +2,14 @@ package com.devconnect.DevConnect.dto.developer;
 
 import jakarta.validation.constraints.*;
 
+import java.util.List;
+
+/**
+ * Body of POST /api/v1/developers.
+ *
+ * The id, createdAt and updatedAt are server-controlled, so they are not part of this contract.
+ * Skills are sent as names; the service resolves each name to a Skill row (creating it if new).
+ */
 public class CreateDeveloperRequestDTO {
 
     @NotBlank(message = "Name is required and must not be blank")
@@ -12,62 +20,43 @@ public class CreateDeveloperRequestDTO {
     @Email(message = "Email must be a valid email address")
     private String email;
 
+    // The starter had @Pattern(regexp = "") here, which only matches an empty string
+    // and therefore rejected every real phone number.
     @NotBlank(message = "Phone Number is required and must not be blank")
     @Pattern(
-            regexp = "",
-            message = ""
+            regexp = DeveloperFieldRules.PHONE_REGEX,
+            message = DeveloperFieldRules.PHONE_MESSAGE
     )
     private String phoneNumber;
 
-    @Size(max = 2000, message = "Bio must not exceed 2000 characters")
-    @NotBlank
+    @NotBlank(message = "Bio is required and must not be blank")
+    @Size(max = 255, message = "Bio must not exceed 255 characters")
     private String bio;
 
+    @Size(max = 100, message = "City must not exceed 100 characters")
+    private String city;
+
     @NotNull(message = "Years of experience is required")
-    @Min(value = 0, message = "Years of experience cannot be negative")
-    @Max(value = 60, message = "Years of experience cannot exceed 60")
+    @DecimalMin(value = "0.0", message = "Years of experience cannot be negative")
+    @DecimalMax(value = "60.0", message = "Years of experience cannot exceed 60")
     private Double yearsOfExperience;
 
-    /**
-     * GitHub username must start with a letter or digit and may contain hyphens,
-     * but cannot start or end with a hyphen. Maximum 39 characters per GitHub rules.
-     * This field is optional.
-     */
+    // Optional. The field holds a profile URL, so it is checked as a GitHub URL.
     @Pattern(
-            regexp = "^[a-zA-Z0-9]([a-zA-Z0-9-]{0,37}[a-zA-Z0-9])?$",
-            message = "GitHub username must be 1–39 characters and may only contain " +
-                    "alphanumeric characters or single hyphens, and cannot begin or end with a hyphen"
+            regexp = DeveloperFieldRules.GITHUB_URL_REGEX,
+            message = DeveloperFieldRules.GITHUB_URL_MESSAGE
     )
-    private String gitHubUrl;
+    private String githubUrl;
 
     @Size(max = 255, message = "LinkedIn URL must not exceed 255 characters")
-    private String linkedInUrl;
+    private String linkedinUrl;
 
-    // -------------------------------------------------------------------------
-    // Constructors
-    // -------------------------------------------------------------------------
+    // Optional skill names, e.g. ["Java", "Spring Boot"].
+    private List<String> skills;
 
     public CreateDeveloperRequestDTO() {
         // Default constructor required by Jackson for JSON deserialization
     }
-
-    public CreateDeveloperRequestDTO(
-            String name,
-            String email,
-            String phoneNumber,
-            String bio,
-            Double yearsOfExperience,
-            String gitHubUrl,
-            String linkedInUrl) {
-        this.name = name;
-        this.email = email;
-        this.bio = bio;
-        this.yearsOfExperience = yearsOfExperience;
-        this.phoneNumber = phoneNumber;
-        this.gitHubUrl = gitHubUrl;
-        this.linkedInUrl = linkedInUrl;
-    }
-
 
     public String getName() {
         return name;
@@ -101,6 +90,14 @@ public class CreateDeveloperRequestDTO {
         this.bio = bio;
     }
 
+    public String getCity() {
+        return city;
+    }
+
+    public void setCity(String city) {
+        this.city = city;
+    }
+
     public Double getYearsOfExperience() {
         return yearsOfExperience;
     }
@@ -109,19 +106,27 @@ public class CreateDeveloperRequestDTO {
         this.yearsOfExperience = yearsOfExperience;
     }
 
-    public String getGitHubUrl() {
-        return gitHubUrl;
+    public String getGithubUrl() {
+        return githubUrl;
     }
 
-    public void setGitHubUrl(String gitHubUrl) {
-        this.gitHubUrl = gitHubUrl;
+    public void setGithubUrl(String githubUrl) {
+        this.githubUrl = githubUrl;
     }
 
-    public String getLinkedInUrl() {
-        return linkedInUrl;
+    public String getLinkedinUrl() {
+        return linkedinUrl;
     }
 
-    public void setLinkedInUrl(String linkedInUrl) {
-        this.linkedInUrl = linkedInUrl;
+    public void setLinkedinUrl(String linkedinUrl) {
+        this.linkedinUrl = linkedinUrl;
+    }
+
+    public List<String> getSkills() {
+        return skills;
+    }
+
+    public void setSkills(List<String> skills) {
+        this.skills = skills;
     }
 }
