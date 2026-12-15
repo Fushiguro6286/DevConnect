@@ -87,6 +87,53 @@ src/main/java/com/devconnect/DevConnect
 
 ---
 
+### Example requests
+
+Create a developer:
+
+```bash
+curl -X POST http://localhost:8080/api/v1/developers \
+  -H "Content-Type: application/json" \
+  -d '{"name":"Asha Rao","email":"asha@example.com","phoneNumber":"+919800000001",
+       "bio":"Backend developer","yearsOfExperience":3.5,"skills":["Java","Spring Boot"]}'
+```
+
+Response `201 Created` (`Location: /api/v1/developers/1`):
+
+```json
+{
+  "id": 1, "name": "Asha Rao", "email": "asha@example.com", "phoneNumber": "+919800000001",
+  "city": null, "bio": "Backend developer", "yearsOfExperience": 3.5,
+  "githubUrl": null, "linkedinUrl": null, "skills": ["Java", "Spring Boot"],
+  "createdAt": "2026-12-15T20:57:01.951575", "updatedAt": "2026-12-15T20:57:01.951575"
+}
+```
+
+Create a project owned by developer 1 with developer 2 as a member:
+
+```bash
+curl -X POST http://localhost:8080/api/v1/projects \
+  -H "Content-Type: application/json" \
+  -d '{"title":"DevConnect Mobile","description":"Mobile client","ownerId":1,
+       "skills":["Kotlin"],"memberIds":[2]}'
+```
+
+Partial update: only `status` changes, everything else stays as it was:
+
+```bash
+curl -X PATCH http://localhost:8080/api/v1/projects/1 \
+  -H "Content-Type: application/json" -d '{"status":"IN_PROGRESS"}'
+```
+
+Error example (`404`):
+
+```json
+{ "status": 404, "error": "Not Found", "message": "Developer not found with id 99",
+  "path": "/api/v1/developers/99" }
+```
+
+---
+
 ## 3. DTO contracts
 
 Entities never cross the controller boundary. Every endpoint accepts a request DTO and returns response DTOs. The mapping happens in the service layer (`from(...)` factories on the response DTOs, called inside `@Transactional` service methods; `spring.jpa.open-in-view=false`).
