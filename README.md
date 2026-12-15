@@ -8,6 +8,17 @@ Spring Boot course, Lab 01: complete the **Developer** and **Project** modules w
 
 The group's packages (`controller`, `dto`, `model`, `repository`, `service`, `service/Impl`), entity model and layered structure are retained.
 
+## Contents
+
+1. [Setup](#1-setup)
+2. [Endpoints](#2-endpoints)
+3. [DTO contracts](#3-dto-contracts)
+4. [Repository queries](#4-repository-queries)
+5. [Changes made to the starter](#5-changes-made-to-the-starter)
+6. [Checks performed](#6-checks-performed)
+7. [Troubleshooting](#troubleshooting)
+8. [Incomplete work and notes](#7-incomplete-work-and-notes)
+
 ---
 
 ## 1. Setup
