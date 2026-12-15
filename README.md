@@ -273,6 +273,18 @@ Import `postman/DevConnect-GroupB-Lab01.postman_collection.json` and set the `ba
 
 ---
 
+## Troubleshooting
+
+| Problem | Fix |
+|---|---|
+| `password authentication failed for user "devconnect_b"` | The password in `local.properties` (or `DB_PASSWORD`) does not match the one used in `db/setup.sql`. |
+| `database "devconnectB" does not exist` | Run `db/setup.sql` first. The name is case-sensitive, so keep the quotes in `"devconnectB"`. |
+| App starts but cannot find `local.properties` | Run it from the project root. In IntelliJ, set the run configuration's working directory to the project folder. |
+| `Port 8080 was already in use` | Stop the other process, or start with `--server.port=8081` and change `baseUrl` in Postman. |
+| `400 Bad Request` with no obvious reason | Check the `errors` array in the response: it lists every field that failed validation. |
+
+---
+
 ## 7. Incomplete work and notes
 
 - All required endpoints for both modules are implemented. No placeholders or in-memory stores remain.
