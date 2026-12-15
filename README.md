@@ -3,7 +3,7 @@
 Spring Boot course, Lab 01: complete the **Developer** and **Project** modules with request/response DTOs, service logic and JPA queries.
 
 - **Group:** B
-- **Starter:** [ayushsharmasst/DevConnectGroupB](https://github.com/ayushsharmasst/DevConnectGroupB), cloned with its history. The starter remote is kept as `upstream`.
+- **Starter:** [ayushsharmasst/DevConnectGroupB](https://github.com/ayushsharmasst/DevConnectGroupB). The first commit is the starter code as provided; later commits are my changes.
 - **Stack:** Spring Boot 4.1.2, Spring Data JPA (Hibernate), PostgreSQL, Java 17+.
 
 The group's packages (`controller`, `dto`, `model`, `repository`, `service`, `service/Impl`), entity model and layered structure are retained.
