@@ -7,7 +7,6 @@ import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
-import java.util.Optional;
 
 /**
  * DeveloperRepository provides all database operations for Developer entities.
@@ -34,15 +33,6 @@ public interface DeveloperRepository extends JpaRepository<Developer, Long> {
 
     // ─── Derived Query Methods ────────────────────────────────────
     // Spring reads the method NAME and generates SQL automatically.
-
-    /** SELECT * FROM developers WHERE email = ? */
-    Optional<Developer> findByEmail(String email);
-
-    /** SELECT * FROM developers WHERE email LIKE %domainName% */
-    List<Developer> findByEmailContaining(String domainName);
-
-    /** SELECT * FROM developers WHERE phone_number = ? */
-    Optional<Developer> findByPhoneNumber(String phoneNumber);
 
     // ─── Duplicate checks (unique columns) ────────────────────────
     // Used on create. The starter's native "SELECT COUNT FROM ..." was invalid SQL and

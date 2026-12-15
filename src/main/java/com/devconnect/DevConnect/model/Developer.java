@@ -1,13 +1,10 @@
 package com.devconnect.DevConnect.model;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 
-import java.io.Serializable;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
-
 
 /**
  * Developer is a JPA entity mapped to the "developers" table.
@@ -15,11 +12,7 @@ import java.util.List;
  */
 @Entity
 @Table(name = "developers")
-//@IdClass(DeveloperId.class)
 public class Developer {
-
-//    @EmbeddedId
-//    private DeveloperId developerId;
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -73,7 +66,6 @@ public class Developer {
 
     // One to Many with projects
     @OneToMany(mappedBy = "owner", cascade = CascadeType.ALL)
-    @JsonIgnore
     private List<Project> ownedProjects = new ArrayList<>();
 
     @OneToMany(mappedBy = "developer", cascade = CascadeType.ALL)
@@ -90,25 +82,7 @@ public class Developer {
         this.updatedAt = LocalDateTime.now();
     }
 
-
     public Developer() { // Required by JPA — must have no-arg constructor
-    }
-
-    public Developer(Long developerId, String name, String email) {
-        this.developerId = developerId;
-        this.name = name;
-        this.email = email;
-        this.skills = new ArrayList<>();
-        createdAt = LocalDateTime.now();
-    }
-
-    public Developer(Long developerId, String name, String email, String phoneNumber) {
-        this.developerId = developerId;
-        this.name = name;
-        this.email = email;
-        this.skills = new ArrayList<>();
-        this.phoneNumber = phoneNumber;
-        createdAt = LocalDateTime.now();
     }
 
     // ─── Getters and Setters ─────────────────────────────────────
@@ -159,21 +133,6 @@ public class Developer {
         }
         this.skills.clear();
         if (skills != null) {
-            this.skills.addAll(skills);
-        }
-    }
-
-    public void addSkill(Skill skill) {
-        if (skills == null) {
-            skills = new ArrayList<>();
-        }
-        this.skills.add(skill);
-    }
-
-    public void addSkills(List<Skill> skills) {
-        if (skills == null) {
-            this.skills = skills;
-        } else {
             this.skills.addAll(skills);
         }
     }

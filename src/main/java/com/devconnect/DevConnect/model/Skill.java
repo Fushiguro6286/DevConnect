@@ -1,6 +1,5 @@
 package com.devconnect.DevConnect.model;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 
 import java.util.ArrayList;
@@ -25,7 +24,6 @@ public class Skill {
     private String category;
 
     @ManyToMany(mappedBy = "skills")
-    @JsonIgnore
     private List<Developer> developers = new ArrayList<>();
 
     public Skill() {}
