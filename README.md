@@ -40,6 +40,22 @@ The API listens on `http://localhost:8080`, and `GET /health` returns a liveness
 
 ---
 
+### Project structure
+
+```
+src/main/java/com/devconnect/DevConnect
+├── controller/     DeveloperController, ProjectController, HealthController (HTTP only)
+├── dto/
+│   ├── developer/  Create / Update / Patch request DTOs, DeveloperResponseDTO, DeveloperSummaryDTO
+│   └── project/    Create / Update / Patch request DTOs, ProjectResponseDTO, ProjectMemberSummaryDTO
+├── exception/      ResourceNotFoundException (404), DuplicateResourceException (409)
+├── model/          JPA entities: Developer, Project, ProjectMember, Skill + enums
+├── repository/     Spring Data JPA repositories (derived queries + JPQL)
+└── service/        Service interfaces and Impl/ classes (business rules + DTO mapping)
+```
+
+---
+
 ## 2. Endpoints
 
 | Method | Path | Body | Success | Errors |
